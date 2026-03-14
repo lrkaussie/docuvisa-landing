@@ -80,6 +80,12 @@ a {
   background-color: var(--orange-hover);
 }
 
+.btn--disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
 /* Hero */
 .hero {
   position: relative;
@@ -120,10 +126,17 @@ a {
 }
 
 .hero__subtitle {
-  margin: 0 0 1.5rem;
+  margin: 0 0 0.25rem;
   font-size: clamp(1rem, 2vw, 1.25rem);
   font-weight: 500;
   color: var(--grey-700);
+}
+
+.hero__tagline {
+  margin: 0 0 1.5rem;
+  font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+  font-weight: 600;
+  color: var(--blue);
 }
 
 /* Value proposition */
@@ -173,37 +186,43 @@ a {
   }
 }
 
-.services__list {
-  margin: 0 0 1.5rem;
-  padding: 0;
-  list-style: none;
+.services__grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0.75rem;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
 }
 
-@media (min-width: 500px) {
-  .services__list {
+@media (min-width: 600px) {
+  .services__grid {
     grid-template-columns: 1fr 1fr;
   }
 }
 
-.services__item {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  font-size: 1rem;
-  color: var(--grey-700);
+.services__block {
+  padding: 1.25rem;
+  background-color: var(--white);
+  border-radius: 8px;
+  border: 1px solid var(--grey-200);
 }
 
-.services__icon {
-  flex-shrink: 0;
+.services__block-title {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 700;
   color: var(--blue);
 }
 
-.services__icon svg {
-  width: 24px;
-  height: 24px;
+.services__block-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  font-size: 0.9rem;
+  color: var(--grey-700);
+  line-height: 1.5;
+}
+
+.services__block-list li {
+  margin-bottom: 0.25rem;
 }
 
 .services__disclaimer {
@@ -227,6 +246,74 @@ a {
   height: auto;
 }
 
+/* How It Works */
+.how-it-works {
+  padding: var(--section-padding);
+  background-color: var(--white);
+}
+
+.how-it-works__steps {
+  margin: 0 0 1rem;
+  padding-left: 1.5rem;
+  font-size: 1rem;
+  color: var(--grey-700);
+  line-height: 1.7;
+  max-width: 560px;
+}
+
+.how-it-works__steps li {
+  margin-bottom: 0.5rem;
+}
+
+.how-it-works__tagline {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--blue);
+  font-style: italic;
+}
+
+/* Benefits */
+.benefits {
+  padding: var(--section-padding);
+  background-color: var(--grey-100);
+}
+
+.benefits__list {
+  margin: 0;
+  padding-left: 1.5rem;
+  font-size: 1rem;
+  color: var(--grey-700);
+  line-height: 1.8;
+  max-width: 560px;
+}
+
+.benefits__list li {
+  margin-bottom: 0.5rem;
+}
+
+.benefits__list li::marker {
+  color: var(--orange);
+}
+
+/* Ideal For */
+.ideal-for {
+  padding: var(--section-padding);
+  background-color: var(--white);
+}
+
+.ideal-for__list {
+  margin: 0;
+  padding-left: 1.5rem;
+  font-size: 1rem;
+  color: var(--grey-700);
+  line-height: 1.8;
+}
+
+.ideal-for__list li {
+  margin-bottom: 0.35rem;
+}
+
 /* Pricing */
 .pricing {
   padding: var(--section-padding);
@@ -247,15 +334,10 @@ a {
 
 .pricing__options {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 1.25rem;
-  margin-bottom: 1.5rem;
-}
-
-@media (max-width: 500px) {
-  .pricing__options {
-    grid-template-columns: 1fr;
-  }
+  margin-bottom: 1rem;
+  max-width: 360px;
 }
 
 .pricing__card {
@@ -263,6 +345,23 @@ a {
   background-color: var(--grey-100);
   border-radius: 8px;
   border: 1px solid var(--grey-200);
+}
+
+.pricing__card--primary {
+  border-color: var(--blue-light);
+}
+
+.pricing__detail {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+  color: var(--grey-600);
+}
+
+.pricing__trial {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--blue);
 }
 
 .pricing__icon {
@@ -433,13 +532,32 @@ a {
 }
 
 .cta-final__subtitle {
-  margin: 0 0 1.5rem;
+  margin: 0 0 1.25rem;
   font-size: 1rem;
   opacity: 0.95;
 }
 
+.cta-final__contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.cta-final__link {
+  color: var(--white);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.cta-final__link:hover {
+  opacity: 0.9;
+}
+
 .cta-final__btn {
-  margin-top: 0.5rem;
+  margin-top: 0;
 }
 
 /* Footer */
