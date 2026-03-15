@@ -246,6 +246,69 @@ a {
   height: auto;
 }
 
+/* Employer Sponsored Visa Support */
+.employer-sponsored {
+  padding: var(--section-padding);
+  background-color: var(--white);
+}
+
+.employer-sponsored__intro {
+  margin: 0 0 2rem;
+  font-size: 1.05rem;
+  color: var(--grey-700);
+  line-height: 1.65;
+  max-width: 720px;
+}
+
+.employer-sponsored__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 600px) {
+  .employer-sponsored__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .employer-sponsored__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.employer-sponsored__block {
+  padding: 1.35rem 1.25rem;
+  background-color: var(--grey-100);
+  border-radius: 8px;
+  border: 1px solid var(--grey-200);
+}
+
+.employer-sponsored__block-title {
+  margin: 0 0 0.6rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--blue);
+  line-height: 1.35;
+}
+
+.employer-sponsored__list {
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: 0.875rem;
+  color: var(--grey-700);
+  line-height: 1.55;
+}
+
+.employer-sponsored__list li {
+  margin-bottom: 0.35rem;
+}
+
+.employer-sponsored__list li:last-child {
+  margin-bottom: 0;
+}
+
 /* How It Works */
 .how-it-works {
   padding: var(--section-padding);
